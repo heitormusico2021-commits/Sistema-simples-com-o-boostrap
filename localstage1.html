@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <title>Cor Favorita</title>
+</head>
+<style>
+*{
+    background-color: rgb(231, 230, 232);
+    margin-top: 10px;
+    justify-content: center
+}
+
+.cores{
+    margin-top: 25px;
+    font-size: 20px;
+}
+</style>
+<body>
+<div class="cores">
+<div class="container-fluid">
+<div class="row">
+<div class="col-sm-5">
+
+    <h1>Sua Cor Favorita</h1>
+     <label for="cor_favorita">Cor favorita:</label>
+    <input type="text" id="cor_favorita"class="form-control" autofocus>
+    <br>
+    <input type="button" value="Salvar cor"id="btSalvar" class="btn btn-secondary">
+    <input type="button" value="Mostrar cor"id="btMostrar" class="btn btn-primary">
+
+</div>
+</div>
+</div>
+</div>
+
+
+<script>
+function adicionarCor() {
+    var campoCor = document.getElementById("cor_favorita");
+    var cor = campoCor.value;
+
+    if (cor.trim() == "") {
+        alert("Digite sua cor favorita");
+        campoCor.focus();
+        return;
+        }
+
+    localStorage.setItem("SuaCorFavorita", cor);
+
+        alert("Cor salva com sucesso!");
+        campoCor.value = "";
+        campoCor.focus();
+        }
+
+function mostrarCor() {
+    var cor = localStorage.getItem("SuaCorFavorita");
+
+    if (cor == null) {
+        alert("Nenhuma cor encontrada.");
+    } 
+    else {
+        alert(cor);
+        }
+    }
+
+    document.getElementById("btSalvar")
+        .addEventListener("click", adicionarCor);
+
+    document.getElementById("btMostrar")
+        .addEventListener("click", mostrarCor);
+</script>
+
+</body>
+</html>
